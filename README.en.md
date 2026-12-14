@@ -20,7 +20,7 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Installer-v1.8.2-00E5FF?style=for-the-badge&logo=android&logoColor=white" alt="Installer v1.8.2" />
+  <img src="https://img.shields.io/badge/Installer-v1.8.3-00E5FF?style=for-the-badge&logo=android&logoColor=white" alt="Installer v1.8.3" />
   <img src="https://img.shields.io/badge/Launcher-v1.0.169-0EA5E9?style=for-the-badge" alt="Launcher v1.0.169" />
   <img src="https://img.shields.io/badge/FW-03.09.00%E2%80%9303.09.10-1E293B?style=for-the-badge" alt="FW 03.09.00-03.09.10" />
   <img src="https://img.shields.io/badge/Languages-11-334155?style=for-the-badge" alt="11 Languages" />
@@ -28,7 +28,7 @@
 
 <p>
   <a href="https://github.com/alexandr-kuz/omoda-installer-app/releases/latest/download/installer.apk">
-    <img src="https://img.shields.io/badge/DOWNLOAD_INSTALLER.APK_(v1.8.2)-00B4D8?style=for-the-badge&logo=android&logoColor=white" alt="Download installer.apk v1.8.2" />
+    <img src="https://img.shields.io/badge/DOWNLOAD_INSTALLER.APK_(v1.8.3)-00B4D8?style=for-the-badge&logo=android&logoColor=white" alt="Download installer.apk v1.8.3" />
   </a>
 </p>
 
@@ -48,11 +48,11 @@ Before modifying any system files, the installer verifies the vehicle model and 
 
 ## What's New
 
-### COMODA Installer `v1.8.2` (`versionCode 18`)
-- **Legacy `/system` Rollback Support:** automatically restores stock `launcher.apk` into `/system` (with partition space check, `cmp -s` verification, and `/data/app` + `.bak` cleanup) even if an older installer patched `/system` directly.
-- **Per-Firmware Matching (`1.7.0–1.8.2`):** vehicle guard (`T19C/X9`), firmware-matched `framework-res` and `settings` packages for `03.09.00–03.09.10`, automatic HU reboot after installation, and guaranteed post-reboot onboarding tour launch.
-- **Phone-Side Backup & Trace-Free Rollback:** save and restore launcher settings `.tar.gz` archives directly on your phone; rolling back wipes all mod traces from the head unit (with optional 1-tap feedback).
-- **One-Tap Diagnostics:** red error highlighting in the console log, log report dialog with user notes, and automatic HU crash capture on rollback.
+### COMODA Installer `v1.8.3` (`versionCode 19`)
+- **Safe Manual HU Reboot:** removed automatic software reboot (`svc power reboot`), which could leave the display backlight off until an MCU power cycle on some T19C units. After installation or stock restore, a prominent dialog instructs you to **manually reboot the HU by holding its power button for 10 seconds**.
+- **Resilient Wi-Fi ADB Transport:** added `AdbClient` auto-reconnect, upfront download of all packages (including AVM zips) before touching `/system`, plus retried `pushVerified` and `shellWithRetry` across all supported firmwares `03.09.00–03.09.10`.
+- **Fixed In-App Self-Update:** added `SelfUpdateReceiver`, Android 12–16+ compatible `PendingIntent` flags, and `REQUEST_INSTALL_PACKAGES` permission prompting.
+- **Cleaner UI & Naming:** localized app name (**COMODA Установщик** in Russian, **COMODA Installer** for all other languages), removed the redundant «Rollback Launcher» button, and updated the built-in Instructions.
 
 ### COMODA Launcher `v1.0.169`
 - **Cluster Media & Steering Wheel Controls:** `IcmLowService` track metadata on the instrument cluster without pause flickering; `Vol+ / Vol−` during `MUTE` restores saved volume `±1` step and resumes playback, and double-`MUTE` resumes a paused player.
@@ -106,14 +106,14 @@ Only **OMODA C5 / Chery T19C** head units (`SEMIDRIVE X9`, Android 10, YFVE) are
 ## How to Install & Roll Back
 
 ### Installation
-1. Download [`installer.apk` (v1.8.2)](https://github.com/alexandr-kuz/omoda-installer-app/releases/latest/download/installer.apk) onto your Android phone and install it.
+1. Download [`installer.apk` (v1.8.3)](https://github.com/alexandr-kuz/omoda-installer-app/releases/latest/download/installer.apk) onto your Android phone and install it.
 2. Connect your phone and the car head unit to the same **Wi-Fi** network (e.g., phone hotspot) and ensure **ADB** + Root are enabled on the head unit.
-3. Open **COMODA Installer**, tap **Find Device** (or enter the head unit IP), and optionally run **Check**.
-4. Tap **Install** — the installer verifies firmware compatibility, deploys all components, and **automatically reboots the head unit** (wait 30–60s).
+3. Open **COMODA Installer**, tap **Find Device** (or enter the head unit IP), and optionally run **Check HU**.
+4. Tap **Install** — the installer verifies firmware compatibility and deploys all components. When the completion dialog appears, **manually reboot the HU by holding its power button for 10 seconds**.
 
 ### Settings Backup & Stock Rollback
 - **Save Settings** exports launcher preferences directly to your phone (`.tar.gz`) for easy transfer or restore.
-- **Restore Stock** cleanly restores OEM **Launcher**, **Keyboard**, **Settings**, and **Framework** (including legacy `/system` installs), removes all mod traces from the head unit, and optionally backs up your settings to the phone first.
+- **Restore Stock** cleanly restores OEM **Launcher**, **Keyboard**, **Settings**, and **Framework** (including legacy `/system` installs), removes all mod traces from the head unit, and optionally backs up your settings to the phone first (then **hold the HU power button for 10 seconds** to reboot).
 
 ---
 
@@ -171,7 +171,7 @@ Only **OMODA C5 / Chery T19C** head units (`SEMIDRIVE X9`, Android 10, YFVE) are
 
 - **Trial:** 3-day free trial on the head unit after installation.
 - **Full License:** 1000 ₽ lifetime (bound to the head unit's hardware device ID), managed directly in the Installer or in the launcher `ID` tab.
-- **Release binary:** `installer.apk` (`v1.8.2`, `versionCode 18`, `1,270,732` bytes)
-- **SHA-256:** `82c14cf20804a5a297eb3a0e1a46b04ba109d97f281084ed55ee105dac0ceaea`
+- **Release binary:** `installer.apk` (`v1.8.3`, `versionCode 19`, `1,272,909` bytes)
+- **SHA-256:** `ff10921300a659e2b40c1a5e7f3297edb806986f49e4ea1f71506f56a429e116`
 
 > **Disclaimer:** Independent project for **OMODA C5 / Chery T19C (Android 10, YFVE)**. Not affiliated with Chery / OMODA. System modifications carry inherent risk — always keep stock backups via the Installer's backup controls.
