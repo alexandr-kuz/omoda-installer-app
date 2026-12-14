@@ -13,21 +13,22 @@
   <img src="media/ic_installer_round.png" alt="COMODA Installer Round Icon" width="88" />
 </p>
 
-<h3>Mod-Launcher Installer for OMODA C5 / Chery T19C</h3>
+<h3>COMODA Mod-Launcher Installer for OMODA C5 / Chery T19C</h3>
 
 <p>
   <a href="README.md">🇷🇺 Русский</a> &nbsp;|&nbsp; <strong>🇬🇧 English</strong>
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Installer-v1.6.7-00E5FF?style=for-the-badge&logo=android&logoColor=white" alt="Installer v1.6.7" />
-  <img src="https://img.shields.io/badge/Launcher-v1.0.153-0EA5E9?style=for-the-badge" alt="Launcher v1.0.153" />
-  <img src="https://img.shields.io/badge/Platform-Android%2010%20%2F%20YFVE-1E293B?style=for-the-badge" alt="Android 10 YFVE" />
+  <img src="https://img.shields.io/badge/Installer-v1.8.2-00E5FF?style=for-the-badge&logo=android&logoColor=white" alt="Installer v1.8.2" />
+  <img src="https://img.shields.io/badge/Launcher-v1.0.169-0EA5E9?style=for-the-badge" alt="Launcher v1.0.169" />
+  <img src="https://img.shields.io/badge/FW-03.09.00%E2%80%9303.09.10-1E293B?style=for-the-badge" alt="FW 03.09.00-03.09.10" />
+  <img src="https://img.shields.io/badge/Languages-11-334155?style=for-the-badge" alt="11 Languages" />
 </p>
 
 <p>
   <a href="https://github.com/alexandr-kuz/omoda-installer-app/releases/latest/download/installer.apk">
-    <img src="https://img.shields.io/badge/DOWNLOAD_INSTALLER.APK_(v1.6.7)-00B4D8?style=for-the-badge&logo=download&logoColor=white" alt="Download installer.apk" />
+    <img src="https://img.shields.io/badge/DOWNLOAD_INSTALLER.APK_(v1.8.2)-00B4D8?style=for-the-badge&logo=android&logoColor=white" alt="Download installer.apk v1.8.2" />
   </a>
 </p>
 
@@ -39,9 +40,41 @@
 
 ## About the Project
 
-**COMODA Installer** is a companion Android application for deploying and updating the **COMODA** mod-launcher suite on **OMODA C5 / Chery T19C** head units (`SEMIDRIVE X9`, Android 10, YFVE firmware) over Wi-Fi or USB ADB — without full firmware flashing.
+**COMODA Installer** is a companion Android application for safely deploying, updating, and rolling back the **COMODA** mod-launcher suite on **OMODA C5 / Chery T19C** head units (`SEMIDRIVE X9`, Android 10, YFVE firmware) over Wi-Fi ADB — without USB firmware flashing.
 
-Before modifying any system partition files, the installer automatically backs up stock head-unit binaries, verifies **SHA-256** checksums on every component, and supports one-click stock rollback.
+Before modifying any system files, the installer verifies the vehicle model and exact HU firmware version, keeps clean stock backups, verifies **SHA-256** checksums on every package (with automatic rollback on failure), and lets you export launcher settings to your phone while wiping all mod traces when restoring stock.
+
+---
+
+## What's New
+
+### COMODA Installer `v1.8.2` (`versionCode 18`)
+- **Legacy `/system` Rollback Support:** automatically restores stock `launcher.apk` into `/system` (with partition space check, `cmp -s` verification, and `/data/app` + `.bak` cleanup) even if an older installer patched `/system` directly.
+- **Per-Firmware Matching (`1.7.0–1.8.2`):** vehicle guard (`T19C/X9`), firmware-matched `framework-res` and `settings` packages for `03.09.00–03.09.10`, automatic HU reboot after installation, and guaranteed post-reboot onboarding tour launch.
+- **Phone-Side Backup & Trace-Free Rollback:** save and restore launcher settings `.tar.gz` archives directly on your phone; rolling back wipes all mod traces from the head unit (with optional 1-tap feedback).
+- **One-Tap Diagnostics:** red error highlighting in the console log, log report dialog with user notes, and automatic HU crash capture on rollback.
+
+### COMODA Launcher `v1.0.169`
+- **Cluster Media & Steering Wheel Controls:** `IcmLowService` track metadata on the instrument cluster without pause flickering; `Vol+ / Vol−` during `MUTE` restores saved volume `±1` step and resumes playback, and double-`MUTE` resumes a paused player.
+- **NavBox Navigation:** `GNSS + CAN + Wi-Fi LBS` hybrid positioning with anti-spoofing, `180°` u-blox HAL bearing glitch filtering, offline-safe Wi-Fi LBS, `±1m` accuracy formatting, and a draggable HUD button.
+- **Yandex Music Widget:** improved track matching and smooth background cover art preloading for offline playback.
+- **16:9 / 24:9 Fullscreen & Windows:** preserves SystemUI side docks with shifted floating controls in `16:9`, keeps rounded corners and hides HUD tiles in `24:9`, and eliminates white flashes in mini-window and Split modes.
+- **UI & Utilities:** built-in USB **Explorer** for sideloading APKs, **What's New** dialog, `!` help popups on every setting, Custom DoT DNS with pre-verified `TLS:853` rollback guard, and **11-language** coverage.
+
+---
+
+## Supported Firmwares
+
+Only **OMODA C5 / Chery T19C** head units (`SEMIDRIVE X9`, Android 10, YFVE) are allowed; unsupported vehicles are blocked automatically.
+
+| HU Firmware | `framework-res` & `settings` | Integrity Guard |
+|---|---|---|
+| `03.09.00` | Dedicated `03.09.00` mod & stock pair | SHA-256 verification + auto-rollback |
+| `03.09.02` | Dedicated `03.09.02` mod & stock pair | SHA-256 verification + auto-rollback |
+| `03.09.06` | Dedicated `03.09.06` mod & stock pair | SHA-256 verification + auto-rollback |
+| `03.09.08` | Dedicated `03.09.08` mod & stock pair | SHA-256 verification + auto-rollback |
+| `03.09.09` | Compatible `03.09.09 / 03.09.10` pair | SHA-256 verification + auto-rollback |
+| `03.09.10` | Dedicated `03.09.10` mod & stock pair | SHA-256 verification + auto-rollback |
 
 ---
 
@@ -49,32 +82,38 @@ Before modifying any system partition files, the installer automatically backs u
 
 | Area | Highlights |
 |---|---|
-| **3 Desktops** | App icon grid, interactive widgets desktop (Music, Visualizer, Flip Clock, Weather, Car Log, dual App Windows), and a dedicated **Split** screen for 2 side-by-side apps |
-| **Music & Navigation** | Built-in Yandex Music widget player with steering-wheel media/mute synchronization, split-screen Yandex Navigator, and coordinated guidance volume bridge |
-| **16:9 / 24:9 Video & Dock** | Floating quick-switch dock, draggable floating Back button, and clean fullscreen scaling without overscan clipping |
-| **COMODA Keyboard v2.1** | Automotive 11-language keyboard with dark/light themes, numpad mode, and large touch-friendly keys |
-| **360° Camera (AVM)** | Multilingual AVM prompt localization, clean directional arrows, and background AVM economy mode |
-| **Settings Hub & OTA** | Per-app management (freeze/permissions), RAM Plus, DSP/equalizer presets, GNSS/CAN telemetry, diagnostics, and automatic OTA updates |
+| **3 Desktops** | App icon grid, interactive widgets desktop (Music, Visualizer, Flip Clock, Weather, Car Log, dual App Windows), and dedicated **Split** view |
+| **Music, Navigation & Wheel** | Built-in Yandex Music player with offline track/cover caching, `IcmLowService` cluster metadata, smart `MUTE / Vol±`, and split-screen Yandex Navigator |
+| **16:9 / 24:9 Fullscreen & Windows** | SystemUI dock preservation (`16:9`) or clean rounded corners (`24:9`), draggable Back control, and flash-free mini-windows |
+| **NavBox (GNSS / CAN / Wi-Fi)** | Hybrid `u-blox + CAN + Wi-Fi LBS` engine with spoofing protection, bearing filtering, and floating HUD telemetry |
+| **COMODA Keyboard v2.1** | Automotive **11-language** IME with dark/light themes, numpad mode, and large touch targets |
+| **360° Camera (AVM)** | System-locale AVM translation, clean directional arrows, and resource economy tweaks |
+| **Settings Hub, Explorer & OTA** | USB APK **Explorer**, app freezer, RAM Plus, DSP presets, Custom DNS (`TLS:853`), interactive onboarding, `!` help cards, and OTA updates |
 
 ---
 
 ## Components Deployed by Installer
 
-1. **COMODA Launcher** (`1.0.153`) — custom automotive launcher & widget suite.
+1. **COMODA Launcher** (`1.0.169`) — custom automotive launcher & widget suite.
 2. **COMODA Keyboard** (`2.1`) — automotive IME (enabled automatically).
-3. **Wallpaper / Overlay fix** — desktop compatibility overlay.
-4. **Settings Mod** — patched OEM head-unit settings with atomic SHA-256 replacement.
-5. **AVM Localization & Arrows** — dynamic language pack + directional arrows for 360° camera.
-6. **Framework Mod** — deployed last, atomically with checksum verification and automatic rollback guard.
+3. **WallpaperFix Overlay** — system RRO desktop compatibility overlay.
+4. **Settings Mod** — firmware-matched patched OEM settings with atomic SHA-256 replacement.
+5. **AVM Localization & Arrows** — dynamic language pack + clean directional arrows for 360° camera.
+6. **Framework Mod** — deployed last, atomically with SHA-256 verification on `/data` and `/system`.
 
 ---
 
-## How to Install
+## How to Install & Roll Back
 
-1. Download [`installer.apk` (v1.6.7)](https://github.com/alexandr-kuz/omoda-installer-app/releases/latest/download/installer.apk) onto your Android phone and install it.
-2. Connect your phone and the car head unit to the same **Wi-Fi** network (e.g., phone hotspot) and ensure **ADB** is enabled on the head unit.
-3. Open **COMODA Installer** and tap **Find Device** (or enter the head unit's IP address).
-4. Tap **Install**, wait for all steps to complete, and reboot the head unit.
+### Installation
+1. Download [`installer.apk` (v1.8.2)](https://github.com/alexandr-kuz/omoda-installer-app/releases/latest/download/installer.apk) onto your Android phone and install it.
+2. Connect your phone and the car head unit to the same **Wi-Fi** network (e.g., phone hotspot) and ensure **ADB** + Root are enabled on the head unit.
+3. Open **COMODA Installer**, tap **Find Device** (or enter the head unit IP), and optionally run **Check**.
+4. Tap **Install** — the installer verifies firmware compatibility, deploys all components, and **automatically reboots the head unit** (wait 30–60s).
+
+### Settings Backup & Stock Rollback
+- **Save Settings** exports launcher preferences directly to your phone (`.tar.gz`) for easy transfer or restore.
+- **Restore Stock** cleanly restores OEM **Launcher**, **Keyboard**, **Settings**, and **Framework** (including legacy `/system` installs), removes all mod traces from the head unit, and optionally backs up your settings to the phone first.
 
 ---
 
@@ -132,7 +171,7 @@ Before modifying any system partition files, the installer automatically backs u
 
 - **Trial:** 3-day free trial on the head unit after installation.
 - **Full License:** 1000 ₽ lifetime (bound to the head unit's hardware device ID), managed directly in the Installer or in the launcher `ID` tab.
-- **Release binary:** `installer.apk` (`v1.6.7`, `versionCode 14`, `1,246,812` bytes)
-- **SHA-256:** `339c2aec89367acf05d508ebc051941629dedeccab09ec0e7763e3edf0241b93`
+- **Release binary:** `installer.apk` (`v1.8.2`, `versionCode 18`, `1,270,732` bytes)
+- **SHA-256:** `82c14cf20804a5a297eb3a0e1a46b04ba109d97f281084ed55ee105dac0ceaea`
 
 > **Disclaimer:** Independent project for **OMODA C5 / Chery T19C (Android 10, YFVE)**. Not affiliated with Chery / OMODA. System modifications carry inherent risk — always keep stock backups via the Installer's backup controls.
