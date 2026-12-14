@@ -20,15 +20,15 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Installer-v1.8.3-00E5FF?style=for-the-badge&logo=android&logoColor=white" alt="Installer v1.8.3" />
-  <img src="https://img.shields.io/badge/Launcher-v1.0.169-0EA5E9?style=for-the-badge" alt="Launcher v1.0.169" />
+  <img src="https://img.shields.io/badge/Installer-v1.8.4-00E5FF?style=for-the-badge&logo=android&logoColor=white" alt="Installer v1.8.4" />
+  <img src="https://img.shields.io/badge/Launcher-v1.0.170-0EA5E9?style=for-the-badge" alt="Launcher v1.0.170" />
   <img src="https://img.shields.io/badge/FW-03.09.00%E2%80%9303.09.10-1E293B?style=for-the-badge" alt="FW 03.09.00-03.09.10" />
   <img src="https://img.shields.io/badge/Languages-11-334155?style=for-the-badge" alt="11 Languages" />
 </p>
 
 <p>
   <a href="https://github.com/alexandr-kuz/omoda-installer-app/releases/latest/download/installer.apk">
-    <img src="https://img.shields.io/badge/DOWNLOAD_INSTALLER.APK_(v1.8.3)-00B4D8?style=for-the-badge&logo=android&logoColor=white" alt="Download installer.apk v1.8.3" />
+    <img src="https://img.shields.io/badge/DOWNLOAD_INSTALLER.APK_(v1.8.4)-00B4D8?style=for-the-badge&logo=android&logoColor=white" alt="Download installer.apk v1.8.4" />
   </a>
 </p>
 
@@ -48,18 +48,15 @@ Before modifying any system files, the installer verifies the vehicle model and 
 
 ## What's New
 
-### COMODA Installer `v1.8.3` (`versionCode 19`)
-- **Safe Manual HU Reboot:** removed automatic software reboot (`svc power reboot`), which could leave the display backlight off until an MCU power cycle on some T19C units. After installation or stock restore, a prominent dialog instructs you to **manually reboot the HU by holding its power button for 10 seconds**.
-- **Resilient Wi-Fi ADB Transport:** added `AdbClient` auto-reconnect, upfront download of all packages (including AVM zips) before touching `/system`, plus retried `pushVerified` and `shellWithRetry` across all supported firmwares `03.09.00–03.09.10`.
-- **Fixed In-App Self-Update:** added `SelfUpdateReceiver`, Android 12–16+ compatible `PendingIntent` flags, and `REQUEST_INSTALL_PACKAGES` permission prompting.
-- **Cleaner UI & Naming:** localized app name (**COMODA Установщик** in Russian, **COMODA Installer** for all other languages), removed the redundant «Rollback Launcher» button, and updated the built-in Instructions.
+### COMODA Installer `v1.8.4` (`versionCode 20`)
+- **Full Settings Backup & Restore:** saves and restores all launcher `SharedPreferences` (widget layout and styles, Yandex login session, audio/system settings) while preserving file ownership and SELinux context and force-killing the launcher process cleanly so in-memory caches cannot overwrite restored files.
+- **Install Splash Sync Flag:** coordinates installation progress (`omoda_installing` + boot counter) with the launcher so a full-screen "Installing COMODA..." splash and manual reboot prompt appear during first install and unlock onboarding after reboot.
 
-### COMODA Launcher `v1.0.169`
-- **Cluster Media & Steering Wheel Controls:** `IcmLowService` track metadata on the instrument cluster without pause flickering; `Vol+ / Vol−` during `MUTE` restores saved volume `±1` step and resumes playback, and double-`MUTE` resumes a paused player.
-- **NavBox Navigation:** `GNSS + CAN + Wi-Fi LBS` hybrid positioning with anti-spoofing, `180°` u-blox HAL bearing glitch filtering, offline-safe Wi-Fi LBS, `±1m` accuracy formatting, and a draggable HUD button.
-- **Yandex Music Widget:** improved track matching and smooth background cover art preloading for offline playback.
-- **16:9 / 24:9 Fullscreen & Windows:** preserves SystemUI side docks with shifted floating controls in `16:9`, keeps rounded corners and hides HUD tiles in `24:9`, and eliminates white flashes in mini-window and Split modes.
-- **UI & Utilities:** built-in USB **Explorer** for sideloading APKs, **What's New** dialog, `!` help popups on every setting, Custom DoT DNS with pre-verified `TLS:853` rollback guard, and **11-language** coverage.
+### COMODA Launcher `v1.0.170`
+- **Steering-Wheel `MUTE` & Standby Wake Autoplay:** `MUTE` now arms once and resumes playback cleanly even when a player was paused from its UI; wakes from HU sleep / ignition cycle automatically resume playback when autostart is enabled.
+- **Car Log Upgrade (`AKB & CAN`, Calendar & Service):** new **12V Battery & CAN** tab (`CarPowerManager` live voltage, IBS `SoC`/`SoH`, TPMS tire pressures, odometer/trip, outside temp, `PM2.5`, RPM, wireless charger); monthly **Fuel Calendar** + history filters (`Last 3` / `Month` / `All`); automated CAN refuel/alert guards and fixed **Done** / progress tracking for OSAGO & service intervals.
+- **Weather, Icons & Onboarding:** dark-blue frosted daytime snow theme with crisp contrast and smooth VSync `Choreographer` rendering; downscaled `64dp` vector icons in Custom Apps; removed redundant dashed lines on Onboarding Page 1 and added glowing divider pills + leader line on Page 2.
+- **System & 11-Language Localization:** **HU Reboot Required** modal with safe MCU restart right after choosing a language, removed legacy «Rollback Launcher» option in favor of forced OTA, and synced **11-language** translations (including Latin `G` in RAM HUD).
 
 ---
 
@@ -94,7 +91,7 @@ Only **OMODA C5 / Chery T19C** head units (`SEMIDRIVE X9`, Android 10, YFVE) are
 
 ## Components Deployed by Installer
 
-1. **COMODA Launcher** (`1.0.169`) — custom automotive launcher & widget suite.
+1. **COMODA Launcher** (`1.0.170`) — custom automotive launcher & widget suite.
 2. **COMODA Keyboard** (`2.1`) — automotive IME (enabled automatically).
 3. **WallpaperFix Overlay** — system RRO desktop compatibility overlay.
 4. **Settings Mod** — firmware-matched patched OEM settings with atomic SHA-256 replacement.
@@ -106,7 +103,7 @@ Only **OMODA C5 / Chery T19C** head units (`SEMIDRIVE X9`, Android 10, YFVE) are
 ## How to Install & Roll Back
 
 ### Installation
-1. Download [`installer.apk` (v1.8.3)](https://github.com/alexandr-kuz/omoda-installer-app/releases/latest/download/installer.apk) onto your Android phone and install it.
+1. Download [`installer.apk` (v1.8.4)](https://github.com/alexandr-kuz/omoda-installer-app/releases/latest/download/installer.apk) onto your Android phone and install it.
 2. Connect your phone and the car head unit to the same **Wi-Fi** network (e.g., phone hotspot) and ensure **ADB** + Root are enabled on the head unit.
 3. Open **COMODA Installer**, tap **Find Device** (or enter the head unit IP), and optionally run **Check HU**.
 4. Tap **Install** — the installer verifies firmware compatibility and deploys all components. When the completion dialog appears, **manually reboot the HU by holding its power button for 10 seconds**.
@@ -171,7 +168,7 @@ Only **OMODA C5 / Chery T19C** head units (`SEMIDRIVE X9`, Android 10, YFVE) are
 
 - **Trial:** 3-day free trial on the head unit after installation.
 - **Full License:** 1000 ₽ lifetime (bound to the head unit's hardware device ID), managed directly in the Installer or in the launcher `ID` tab.
-- **Release binary:** `installer.apk` (`v1.8.3`, `versionCode 19`, `1,272,909` bytes)
-- **SHA-256:** `ff10921300a659e2b40c1a5e7f3297edb806986f49e4ea1f71506f56a429e116`
+- **Release binary:** `installer.apk` (`v1.8.4`, `versionCode 20`, `1,273,424` bytes)
+- **SHA-256:** `c36cc4e97da6c147737bfd60879e1b22d3984ad4dab553f3dd55e600ba134c99`
 
 > **Disclaimer:** Independent project for **OMODA C5 / Chery T19C (Android 10, YFVE)**. Not affiliated with Chery / OMODA. System modifications carry inherent risk — always keep stock backups via the Installer's backup controls.
