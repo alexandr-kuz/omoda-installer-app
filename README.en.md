@@ -21,7 +21,7 @@
 
 <p>
   <img src="https://img.shields.io/badge/Installer-v1.8.4-00E5FF?style=for-the-badge&logo=android&logoColor=white" alt="Installer v1.8.4" />
-  <img src="https://img.shields.io/badge/Launcher-v1.0.170-0EA5E9?style=for-the-badge" alt="Launcher v1.0.170" />
+  <img src="https://img.shields.io/badge/Launcher-v1.0.171-0EA5E9?style=for-the-badge" alt="Launcher v1.0.171" />
   <img src="https://img.shields.io/badge/FW-03.09.00%E2%80%9303.09.10-1E293B?style=for-the-badge" alt="FW 03.09.00-03.09.10" />
   <img src="https://img.shields.io/badge/Languages-11-334155?style=for-the-badge" alt="11 Languages" />
 </p>
@@ -51,6 +51,9 @@ Before modifying any system files, the installer verifies the vehicle model and 
 ### COMODA Installer `v1.8.4` (`versionCode 20`)
 - **Full Settings Backup & Restore:** saves and restores all launcher `SharedPreferences` (widget layout and styles, Yandex login session, audio/system settings) while preserving file ownership and SELinux context and force-killing the launcher process cleanly so in-memory caches cannot overwrite restored files.
 - **Install Splash Sync Flag:** coordinates installation progress (`omoda_installing` + boot counter) with the launcher so a full-screen "Installing COMODA..." splash and manual reboot prompt appear during first install and unlock onboarding after reboot.
+
+### COMODA Launcher `v1.0.171` (Stock Themes 2 & 3 Compatibility Fix)
+- **OEM Theme 2 & Theme 3 Compatibility:** locked all 2,750 stock resource IDs via `--stable-ids` and converted gradient author icons into `128×128` PNGs — eliminates all RRO `idmap` collisions, restores missing `Android Auto` & `Apple CarPlay` home icons, and fixes the «From the Author» crash on stock Themes 2 & 3.
 
 ### COMODA Launcher `v1.0.170`
 - **Steering-Wheel `MUTE` & Standby Wake Autoplay:** `MUTE` now arms once and resumes playback cleanly even when a player was paused from its UI; wakes from HU sleep / ignition cycle automatically resume playback when autostart is enabled.
@@ -91,7 +94,7 @@ Only **OMODA C5 / Chery T19C** head units (`SEMIDRIVE X9`, Android 10, YFVE) are
 
 ## Components Deployed by Installer
 
-1. **COMODA Launcher** (`1.0.170`) — custom automotive launcher & widget suite.
+1. **COMODA Launcher** (`1.0.171`) — custom automotive launcher & widget suite.
 2. **COMODA Keyboard** (`2.1`) — automotive IME (enabled automatically).
 3. **WallpaperFix Overlay** — system RRO desktop compatibility overlay.
 4. **Settings Mod** — firmware-matched patched OEM settings with atomic SHA-256 replacement.
