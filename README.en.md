@@ -20,15 +20,15 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Installer-v1.8.4-00E5FF?style=for-the-badge&logo=android&logoColor=white" alt="Installer v1.8.4" />
-  <img src="https://img.shields.io/badge/Launcher-v1.0.171-0EA5E9?style=for-the-badge" alt="Launcher v1.0.171" />
+  <img src="https://img.shields.io/badge/Installer-v1.8.6-00E5FF?style=for-the-badge&logo=android&logoColor=white" alt="Installer v1.8.6" />
+  <img src="https://img.shields.io/badge/Launcher-v1.0.173-0EA5E9?style=for-the-badge" alt="Launcher v1.0.173" />
   <img src="https://img.shields.io/badge/FW-03.09.00%E2%80%9303.09.10-1E293B?style=for-the-badge" alt="FW 03.09.00-03.09.10" />
   <img src="https://img.shields.io/badge/Languages-11-334155?style=for-the-badge" alt="11 Languages" />
 </p>
 
 <p>
   <a href="https://github.com/alexandr-kuz/omoda-installer-app/releases/latest/download/installer.apk">
-    <img src="https://img.shields.io/badge/DOWNLOAD_INSTALLER.APK_(v1.8.4)-00B4D8?style=for-the-badge&logo=android&logoColor=white" alt="Download installer.apk v1.8.4" />
+    <img src="https://img.shields.io/badge/DOWNLOAD_INSTALLER.APK_(v1.8.6)-00B4D8?style=for-the-badge&logo=android&logoColor=white" alt="Download installer.apk v1.8.6" />
   </a>
 </p>
 
@@ -47,6 +47,15 @@ Before modifying any system files, the installer verifies the vehicle model and 
 ---
 
 ## What's New
+
+### COMODA Installer `v1.8.6` (`versionCode 22`)
+- **Unsupported Firmware Guard & Warning:** explicitly warns when an outdated head unit firmware (e.g., `03.08.02`) is detected and blocks mod installation until the factory firmware is updated to `03.09.00–03.09.10`.
+- **Mandatory Self-Update Lock:** blocks outdated installer versions from operating until the latest release is installed.
+- **Includes `v1.8.5` Hardening:** atomic settings restore without cache race, complete Cerence/overlay rollback, and resilient `AdbClient` transfers.
+
+### COMODA Launcher `v1.0.173` (cloud release)
+- **Navigation (NavBox):** eliminated route spins and false recalculations under healthy GPS; GPS guard no longer disables hardware satellites or misfires on CAN acceleration/braking lag.
+- **Weather, Typography & Onboarding (`v1.0.172–1.0.173`):** smooth 3-layer volumetric fog and 95-city offline geocoder, uniform Montserrat typography with clean Dealer Mode rollback, and polished 3-step Feature Tour.
 
 ### COMODA Installer `v1.8.4` (`versionCode 20`)
 - **Full Settings Backup & Restore:** saves and restores all launcher `SharedPreferences` (widget layout and styles, Yandex login session, audio/system settings) while preserving file ownership and SELinux context and force-killing the launcher process cleanly so in-memory caches cannot overwrite restored files.
@@ -171,7 +180,7 @@ Only **OMODA C5 / Chery T19C** head units (`SEMIDRIVE X9`, Android 10, YFVE) are
 
 - **Trial:** 3-day free trial on the head unit after installation.
 - **Full License:** 1000 ₽ lifetime (bound to the head unit's hardware device ID), managed directly in the Installer or in the launcher `ID` tab.
-- **Release binary:** `installer.apk` (`v1.8.4`, `versionCode 20`, `1,273,424` bytes)
-- **SHA-256:** `c36cc4e97da6c147737bfd60879e1b22d3984ad4dab553f3dd55e600ba134c99`
+- **Release binary:** `installer.apk` (`v1.8.6`, `versionCode 22`, `1,282,014` bytes)
+- **SHA-256:** `087c942e300b5c229c601efa8302abb1ea99567b5ba11f9d543cd8ec47b4dc08`
 
 > **Disclaimer:** Independent project for **OMODA C5 / Chery T19C (Android 10, YFVE)**. Not affiliated with Chery / OMODA. System modifications carry inherent risk — always keep stock backups via the Installer's backup controls.
