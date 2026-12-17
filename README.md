@@ -20,15 +20,15 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Installer-v1.8.4-00E5FF?style=for-the-badge&logo=android&logoColor=white" alt="Installer v1.8.4" />
-  <img src="https://img.shields.io/badge/Launcher-v1.0.171-0EA5E9?style=for-the-badge" alt="Launcher v1.0.171" />
+  <img src="https://img.shields.io/badge/Installer-v1.8.6-00E5FF?style=for-the-badge&logo=android&logoColor=white" alt="Installer v1.8.6" />
+  <img src="https://img.shields.io/badge/Launcher-v1.0.173-0EA5E9?style=for-the-badge" alt="Launcher v1.0.173" />
   <img src="https://img.shields.io/badge/FW-03.09.00%E2%80%9303.09.10-1E293B?style=for-the-badge" alt="FW 03.09.00-03.09.10" />
   <img src="https://img.shields.io/badge/Languages-11-334155?style=for-the-badge" alt="11 Languages" />
 </p>
 
 <p>
   <a href="https://github.com/alexandr-kuz/omoda-installer-app/releases/latest/download/installer.apk">
-    <img src="https://img.shields.io/badge/%D0%A1%D0%9A%D0%90%D0%A7%D0%90%D0%A2%D0%AC_INSTALLER.APK_(v1.8.4)-00B4D8?style=for-the-badge&logo=android&logoColor=white" alt="Скачать installer.apk v1.8.4" />
+    <img src="https://img.shields.io/badge/%D0%A1%D0%9A%D0%90%D0%A7%D0%90%D0%A2%D0%AC_INSTALLER.APK_(v1.8.6)-00B4D8?style=for-the-badge&logo=android&logoColor=white" alt="Скачать installer.apk v1.8.6" />
   </a>
 </p>
 
@@ -47,6 +47,15 @@
 ---
 
 ## Что нового
+
+### COMODA Установщик `v1.8.6` (`versionCode 22`)
+- **Защита по прошивке ГУ:** если на ГУ установлена старая несовместимая прошивка (например, `03.08.02`), установщик выводит явное предупреждение о необходимости сначала обновить штатное ПО до `03.09.00–03.09.10` и блокирует установку до обновления.
+- **Обязательное обновление установщика:** при выходе новой версии устаревший установщик полностью блокируется до установки актуальной сборки.
+- **Стабильность `v1.8.5`:** атомарное восстановление `SharedPreferences` без гонки кэша, чистый откат Cerence/оверлеев и повышенная надёжность `AdbClient`.
+
+### COMODA Launcher `v1.0.173` (в облаке)
+- **Навигация (NavBox):** устранены развороты и ложные пересчёты маршрута при стабильном GPS-сигнале; защита GPS больше не перекрывает спутники пустым провайдером и игнорирует лаг CAN при разгоне/торможении.
+- **Погода, типографика и обучение (`v1.0.172–1.0.173`):** плавный 3-слойный туман и офлайн-база городов, единый шрифт Montserrat со стоковым откатом в режиме дилера, обновлённый 3-шаговый тур и подсказки `!`.
 
 ### COMODA Установщик `v1.8.4` (`versionCode 20`)
 - **Полный бэкап и восстановление настроек:** сохраняет и восстанавливает все `SharedPreferences` лаунчера (расположение и стили виджетов, авторизацию Яндекса, настройки звука, системные параметры) с сохранением прав владельца и SELinux-контекста, с принудительным перезапуском процесса лаунчера без затирания настроек из памяти.
@@ -171,7 +180,7 @@
 
 - **Пробный период:** 3 дня бесплатно на реальном ГУ после установки.
 - **Полная лицензия:** 1000 ₽ пожизненно (привязка к аппаратному ID головного устройства), оплата и управление — прямо в Установщике или в разделе `ID` в лаунчере.
-- **Файл дистрибутива:** `installer.apk` (`v1.8.4`, `versionCode 20`, `1 273 424` байт)
-- **SHA-256:** `c36cc4e97da6c147737bfd60879e1b22d3984ad4dab553f3dd55e600ba134c99`
+- **Файл дистрибутива:** `installer.apk` (`v1.8.6`, `versionCode 22`, `1 282 014` байт)
+- **SHA-256:** `087c942e300b5c229c601efa8302abb1ea99567b5ba11f9d543cd8ec47b4dc08`
 
 > **Важно:** Независимый проект для **OMODA C5 / Chery T19C (Android 10, YFVE)**. Установка затрагивает системные файлы — перед началом убедитесь, что резервные копии сохранены, а напряжение бортовой сети стабильно.
