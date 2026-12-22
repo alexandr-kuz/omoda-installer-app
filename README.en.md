@@ -1,186 +1,266 @@
 <div align="center">
 
-<p>
-  <img src="media/ic_installer.png" alt="COMODA Installer Icon" width="88" />
-  &nbsp;&nbsp;&nbsp;
-  <img src="media/zz_brand_emblem.svg" alt="COMODA Emblem" width="64" />
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="media/zz_brand_wordmark_dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="media/zz_brand_wordmark_light.svg" />
-    <img src="media/zz_brand_wordmark_light.svg" alt="COMODA" height="30" />
-  </picture>
-  &nbsp;&nbsp;&nbsp;
-  <img src="media/ic_installer_round.png" alt="COMODA Installer Round Icon" width="88" />
-</p>
+<a href="https://github.com/alexandr-kuz/omoda-installer-app/releases/latest/download/installer.apk">
+  <img src="media/hero_banner_en.png" alt="COMODA — Next-level multimedia for OMODA C5 / Chery T19C" width="100%" />
+</a>
 
-<h3>COMODA Mod-Launcher Installer for OMODA C5 / Chery T19C</h3>
+<br /><br />
 
 <p>
-  <a href="README.md">🇷🇺 Русский</a> &nbsp;|&nbsp; <strong>🇬🇧 English</strong>
+  <a href="README.md">🇷🇺 Русский</a> &nbsp;&nbsp;|&nbsp;&nbsp; <strong>🇬🇧 English</strong>
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Installer-v1.8.6-00E5FF?style=for-the-badge&logo=android&logoColor=white" alt="Installer v1.8.6" />
-  <img src="https://img.shields.io/badge/Launcher-v1.0.173-0EA5E9?style=for-the-badge" alt="Launcher v1.0.173" />
+  <img src="https://img.shields.io/badge/Installer-v1.8.6-00E5FF?style=for-the-badge&logo=android&logoColor=070B12" alt="Installer v1.8.6" />
+  <img src="https://img.shields.io/badge/Launcher-v1.0.175-0EA5E9?style=for-the-badge" alt="Launcher v1.0.175" />
+  <img src="https://img.shields.io/badge/Keyboard-v2.1-0284C7?style=for-the-badge" alt="Keyboard v2.1" />
   <img src="https://img.shields.io/badge/FW-03.09.00%E2%80%9303.09.10-1E293B?style=for-the-badge" alt="FW 03.09.00-03.09.10" />
   <img src="https://img.shields.io/badge/Languages-11-334155?style=for-the-badge" alt="11 Languages" />
 </p>
 
 <p>
   <a href="https://github.com/alexandr-kuz/omoda-installer-app/releases/latest/download/installer.apk">
-    <img src="https://img.shields.io/badge/DOWNLOAD_INSTALLER.APK_(v1.8.6)-00B4D8?style=for-the-badge&logo=android&logoColor=white" alt="Download installer.apk v1.8.6" />
+    <img src="https://img.shields.io/badge/%E2%AC%87_DOWNLOAD_INSTALLER.APK_(v1.8.6)-00B4D8?style=for-the-badge&logo=android&logoColor=white" alt="Download installer.apk v1.8.6" height="44" />
   </a>
 </p>
 
-<sub>Application and system mod source code is closed/private. Only signed release builds of the installer APK are distributed here.</sub>
+<p>
+  <sub>
+    <a href="#why-comoda">Why COMODA</a> &nbsp;·&nbsp;
+    <a href="#screenshots">Screenshots</a> &nbsp;·&nbsp;
+    <a href="#whats-new">What's New</a> &nbsp;·&nbsp;
+    <a href="#features">Features</a> &nbsp;·&nbsp;
+    <a href="#3-step-install">Install</a> &nbsp;·&nbsp;
+    <a href="#licensing--sha-256">Licensing</a> &nbsp;·&nbsp;
+    <a href="#faq">FAQ</a>
+  </sub>
+</p>
+
+<sub>Application and system mod source code is closed/private. Only signed release builds of the installer APK are published here.</sub>
 
 </div>
 
 ---
 
-## About the Project
+## Why COMODA
 
-**COMODA Installer** is a companion Android application for safely deploying, updating, and rolling back the **COMODA** mod-launcher suite on **OMODA C5 / Chery T19C** head units (`SEMIDRIVE X9`, Android 10, YFVE firmware) over Wi-Fi ADB — without USB firmware flashing.
+The factory **OMODA C5 / Chery T19C** head unit (`SEMIDRIVE X9`, Android 10, YFVE firmware) is heavily locked down: bare desktop, flat audio, awkward keyboard, and navigation that freezes on weak GPS. **COMODA** upgrades your factory screen into a fast, modern automotive system **with zero dashboard teardown or external dongles**.
 
-Before modifying any system files, the installer verifies the vehicle model and exact HU firmware version, keeps clean stock backups, verifies **SHA-256** checksums on every package (with automatic rollback on failure), and lets you export launcher settings to your phone while wiping all mod traces when restoring stock.
-
----
-
-## What's New
-
-### COMODA Installer `v1.8.6` (`versionCode 22`)
-- **Unsupported Firmware Guard & Warning:** explicitly warns when an outdated head unit firmware (e.g., `03.08.02`) is detected and blocks mod installation until the factory firmware is updated to `03.09.00–03.09.10`.
-- **Mandatory Self-Update Lock:** blocks outdated installer versions from operating until the latest release is installed.
-- **Includes `v1.8.5` Hardening:** atomic settings restore without cache race, complete Cerence/overlay rollback, and resilient `AdbClient` transfers.
-
-### COMODA Launcher `v1.0.173` (cloud release)
-- **Navigation (NavBox):** eliminated route spins and false recalculations under healthy GPS; GPS guard no longer disables hardware satellites or misfires on CAN acceleration/braking lag.
-- **Weather, Typography & Onboarding (`v1.0.172–1.0.173`):** smooth 3-layer volumetric fog and 95-city offline geocoder, uniform Montserrat typography with clean Dealer Mode rollback, and polished 3-step Feature Tour.
-
-### COMODA Installer `v1.8.4` (`versionCode 20`)
-- **Full Settings Backup & Restore:** saves and restores all launcher `SharedPreferences` (widget layout and styles, Yandex login session, audio/system settings) while preserving file ownership and SELinux context and force-killing the launcher process cleanly so in-memory caches cannot overwrite restored files.
-- **Install Splash Sync Flag:** coordinates installation progress (`omoda_installing` + boot counter) with the launcher so a full-screen "Installing COMODA..." splash and manual reboot prompt appear during first install and unlock onboarding after reboot.
-
-### COMODA Launcher `v1.0.171` (Stock Themes 2 & 3 Compatibility Fix)
-- **OEM Theme 2 & Theme 3 Compatibility:** locked all 2,750 stock resource IDs via `--stable-ids` and converted gradient author icons into `128×128` PNGs — eliminates all RRO `idmap` collisions, restores missing `Android Auto` & `Apple CarPlay` home icons, and fixes the «From the Author» crash on stock Themes 2 & 3.
-
-### COMODA Launcher `v1.0.170`
-- **Steering-Wheel `MUTE` & Standby Wake Autoplay:** `MUTE` now arms once and resumes playback cleanly even when a player was paused from its UI; wakes from HU sleep / ignition cycle automatically resume playback when autostart is enabled.
-- **Car Log Upgrade (`AKB & CAN`, Calendar & Service):** new **12V Battery & CAN** tab (`CarPowerManager` live voltage, IBS `SoC`/`SoH`, TPMS tire pressures, odometer/trip, outside temp, `PM2.5`, RPM, wireless charger); monthly **Fuel Calendar** + history filters (`Last 3` / `Month` / `All`); automated CAN refuel/alert guards and fixed **Done** / progress tracking for OSAGO & service intervals.
-- **Weather, Icons & Onboarding:** dark-blue frosted daytime snow theme with crisp contrast and smooth VSync `Choreographer` rendering; downscaled `64dp` vector icons in Custom Apps; removed redundant dashed lines on Onboarding Page 1 and added glowing divider pills + leader line on Page 2.
-- **System & 11-Language Localization:** **HU Reboot Required** modal with safe MCU restart right after choosing a language, removed legacy «Rollback Launcher» option in favor of forced OTA, and synced **11-language** translations (including Latin `G` in RAM HUD).
-
----
-
-## Supported Firmwares
-
-Only **OMODA C5 / Chery T19C** head units (`SEMIDRIVE X9`, Android 10, YFVE) are allowed; unsupported vehicles are blocked automatically.
-
-| HU Firmware | `framework-res` & `settings` | Integrity Guard |
-|---|---|---|
-| `03.09.00` | Dedicated `03.09.00` mod & stock pair | SHA-256 verification + auto-rollback |
-| `03.09.02` | Dedicated `03.09.02` mod & stock pair | SHA-256 verification + auto-rollback |
-| `03.09.06` | Dedicated `03.09.06` mod & stock pair | SHA-256 verification + auto-rollback |
-| `03.09.08` | Dedicated `03.09.08` mod & stock pair | SHA-256 verification + auto-rollback |
-| `03.09.09` | Compatible `03.09.09 / 03.09.10` pair | SHA-256 verification + auto-rollback |
-| `03.09.10` | Dedicated `03.09.10` mod & stock pair | SHA-256 verification + auto-rollback |
-
----
-
-## Key Launcher Features
-
-| Area | Highlights |
-|---|---|
-| **3 Desktops** | App icon grid, interactive widgets desktop (Music, Visualizer, Flip Clock, Weather, Car Log, dual App Windows), and dedicated **Split** view |
-| **Music, Navigation & Wheel** | Built-in Yandex Music player with offline track/cover caching, `IcmLowService` cluster metadata, smart `MUTE / Vol±`, and split-screen Yandex Navigator |
-| **16:9 / 24:9 Fullscreen & Windows** | SystemUI dock preservation (`16:9`) or clean rounded corners (`24:9`), draggable Back control, and flash-free mini-windows |
-| **NavBox (GNSS / CAN / Wi-Fi)** | Hybrid `u-blox + CAN + Wi-Fi LBS` engine with spoofing protection, bearing filtering, and floating HUD telemetry |
-| **COMODA Keyboard v2.1** | Automotive **11-language** IME with dark/light themes, numpad mode, and large touch targets |
-| **360° Camera (AVM)** | System-locale AVM translation, clean directional arrows, and resource economy tweaks |
-| **Settings Hub, Explorer & OTA** | USB APK **Explorer**, app freezer, RAM Plus, DSP presets, Custom DNS (`TLS:853`), interactive onboarding, `!` help cards, and OTA updates |
-
----
-
-## Components Deployed by Installer
-
-1. **COMODA Launcher** (`1.0.171`) — custom automotive launcher & widget suite.
-2. **COMODA Keyboard** (`2.1`) — automotive IME (enabled automatically).
-3. **WallpaperFix Overlay** — system RRO desktop compatibility overlay.
-4. **Settings Mod** — firmware-matched patched OEM settings with atomic SHA-256 replacement.
-5. **AVM Localization & Arrows** — dynamic language pack + clean directional arrows for 360° camera.
-6. **Framework Mod** — deployed last, atomically with SHA-256 verification on `/data` and `/system`.
-
----
-
-## How to Install & Roll Back
-
-### Installation
-1. Download [`installer.apk` (v1.8.4)](https://github.com/alexandr-kuz/omoda-installer-app/releases/latest/download/installer.apk) onto your Android phone and install it.
-2. Connect your phone and the car head unit to the same **Wi-Fi** network (e.g., phone hotspot) and ensure **ADB** + Root are enabled on the head unit.
-3. Open **COMODA Installer**, tap **Find Device** (or enter the head unit IP), and optionally run **Check HU**.
-4. Tap **Install** — the installer verifies firmware compatibility and deploys all components. When the completion dialog appears, **manually reboot the HU by holding its power button for 10 seconds**.
-
-### Settings Backup & Stock Rollback
-- **Save Settings** exports launcher preferences directly to your phone (`.tar.gz`) for easy transfer or restore.
-- **Restore Stock** cleanly restores OEM **Launcher**, **Keyboard**, **Settings**, and **Framework** (including legacy `/system` installs), removes all mod traces from the head unit, and optionally backs up your settings to the phone first (then **hold the HU power button for 10 seconds** to reboot).
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>📱 5-Minute Wireless Wi-Fi Setup</h4>
+      No laptop, cables or USB sticks — deploy everything straight from your Android phone via <b>COMODA Installer</b> with firmware checks and <b>SHA-256</b> verification.
+    </td>
+    <td width="50%" valign="top">
+      <h4>🖥️ 4 Desktops Built for 1920×720</h4>
+      Clean main app grid, interactive <b>Widgets</b> desktop (9 widgets), <b>Split Windows</b> with native <code>16:9 / 24:9</code> container, and the new <b>Cards</b> screen.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h4>🧭 Navigation That Keeps Moving</h4>
+      Hybrid <b>NavBox</b> engine (GNSS + CAN + Wi-Fi LBS) keeps your route steady through tunnels and GPS jamming zones with zero false U-turns.
+    </td>
+    <td width="50%" valign="top">
+      <h4>🛡️ Safe Full Stock Rollback</h4>
+      Factory originals are backed up before any change. Export launcher settings to your phone and restore clean OEM firmware whenever you want.
+    </td>
+  </tr>
+</table>
 
 ---
 
 ## Screenshots
 
-### Phone Installer App
-
-<div align="center">
-  <img src="media/01_installer_phone.jpg" alt="COMODA Installer Android App" width="320" />
-</div>
-
-### Head Unit UI (1920×720)
+### COMODA Launcher `v1.0.175` UI (1920×720)
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="media/02_widgets_navi.png" alt="Widgets: Music, Visualizer, Navigator" /><br />
-      <sub><b>Widgets Desktop:</b> Music + Audio Visualizer + Navigation</sub>
+      <img src="media/screen_01_home.png" alt="COMODA Home Screen v1.0.175" /><br />
+      <sub><b>Main Desktop:</b> large automotive icons, Montserrat font & bottom dock pill</sub>
     </td>
     <td align="center" width="50%">
-      <img src="media/03_clock_weather.png" alt="Widgets: Music, Flip Clock, Weather" /><br />
-      <sub><b>Widgets:</b> Flip Clock & System-Location Weather</sub>
+      <img src="media/screen_02_widgets.png" alt="Widgets Desktop: Window, Music, Weather" /><br />
+      <sub><b>Widgets:</b> embedded App Window, Yandex Music cover art & live Weather</sub>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="media/04_split_windows.png" alt="Dual Mini Windows" /><br />
-      <sub><b>Dual Embedded App Windows</b> side by side</sub>
+      <img src="media/screen_03_climate_start.png" alt="Cards: Climate Start" /><br />
+      <sub><b>Cards — Climate Start:</b> Winter/Summer scenarios, windshield, seats & timer</sub>
     </td>
     <td align="center">
-      <img src="media/08_home_grid.png" alt="Main App Grid" /><br />
-      <sub><b>Main Desktop:</b> Quick App Grid & OEM Controls</sub>
+      <img src="media/screen_04_car_log.png" alt="Cards: Car Log" /><br />
+      <sub><b>Cards — Car Log:</b> fuel log, service schedule, 12V battery & TPMS</sub>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="media/05_settings_system.png" alt="System Settings and RAM Plus" /><br />
-      <sub><b>System:</b> RAM Plus, Chery Assistant Optimization & OTA</sub>
+      <img src="media/screen_05_split_windows.png" alt="Split Windows" /><br />
+      <sub><b>Split Windows:</b> dual apps side by side with ratio, DPI & zoom controls</sub>
     </td>
     <td align="center">
-      <img src="media/06_settings_sound.png" alt="Sound and DSP Settings" /><br />
-      <sub><b>Sound:</b> Boot Volume, Autoplay, DSP Presets & Limiter</sub>
+      <img src="media/screen_06_fullscreen_16x9.png" alt="16:9 Fullscreen Container with 4-way control" /><br />
+      <sub><b>16:9 / 24:9 Container:</b> undistorted video & 4-sector floating button</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="media/screen_07_settings_sound.png" alt="Sound Settings and 10-band EQ" /><br />
+      <sub><b>Sound:</b> 10-band equalizer, DSP presets, limiter & boot autoplay</sub>
+    </td>
+    <td align="center">
+      <img src="media/screen_08_settings_system.png" alt="System Settings v1.0.175 (1000175)" /><br />
+      <sub><b>System:</b> version <code>1.0.175 (1000175)</code>, RAM Plus up to +4 GB & OTA</sub>
     </td>
   </tr>
 </table>
 
+### Android Phone Installer App
+
 <div align="center">
-  <img src="media/07_settings_dev.png" alt="Developer Settings and GNSS/CAN Telemetry" width="760" /><br />
-  <sub><b>Developer:</b> GNSS / CAN Telemetry, CPU/RAM Monitor & Diagnostics</sub>
+  <img src="media/01_installer_phone.jpg" alt="COMODA Installer Android App" width="300" />
 </div>
 
 ---
 
-## Licensing & Checksum
+## What's New
 
-- **Trial:** 3-day free trial on the head unit after installation.
-- **Full License:** 1000 ₽ lifetime (bound to the head unit's hardware device ID), managed directly in the Installer or in the launcher `ID` tab.
+### COMODA Launcher `v1.0.175` (`versionCode 1000175`) — latest release
+- **New Dynamic 4-Step Onboarding Tour:** adapts to actual desktop order and enabled screens, adds the **Cards** step, animated Widget and Split docks, and a **Back** button on steps 2–4.
+- **Faster Weather Location Updates:** more frequent GPS/IP polling and a tighter `2 km` movement threshold.
+- **Clean Release Build:** all debug/demo tools moved to `src/debug` and completely excluded from release APKs; aligned `versionName` and `versionCode` (`1.0.175 / 1000175`).
+
+### COMODA Launcher `v1.0.174`
+- **New "Cards" Desktop:**
+  - **Climate Start** — **Winter / Summer** presets, outdoor temperature threshold, animated windshield & seat heating/ventilation waves, timer and 15-second test run.
+  - Full-screen **Car Log** — 3 glass columns, live GPS station prices, preferred fuel selector (`92 / 95 / 98`), **TO-0…TO-10 service schedule** synced with Service reminders, yearly **Calendar** totals, and localized TPMS labels.
+- **Audit & Stability:** removed legacy compact Car Log widget (migrated to Cards), added R8 keep rules, SharedPreferences throttling, and faster **NavBox** recovery after GPS jamming zones.
+
+### COMODA Installer `v1.8.6` (`versionCode 22`)
+- **Unsupported Firmware Guard:** warns clearly and blocks installation on outdated firmwares outside `03.09.00–03.09.10`.
+- **Mandatory Self-Update Lock:** blocks outdated installer versions from operating until updated to the latest release.
+- **Includes `v1.8.5` Hardening:** atomic `SharedPreferences` restore without cache race, clean Cerence/overlay rollback, and resilient `AdbClient`.
+
+<details>
+<summary><b>Previous releases (v1.8.4 · v1.0.170–1.0.173)</b></summary>
+
+<br />
+
+- **`Launcher v1.0.172–1.0.173`:** fixed NavBox route spins under healthy GPS, smooth 3-layer fog animation, 95-city offline geocoder, uniform Montserrat typography with clean Dealer Mode rollback, and polished tour & `!` help cards.
+- **`Installer v1.8.4` (`versionCode 20`):** full `SharedPreferences` backup & restore preserving ownership and SELinux context, plus synchronized "Installing COMODA..." splash screen.
+- **`Launcher v1.0.171`:** locked all 2,750 stock resource IDs (`--stable-ids`) for full compatibility with OEM Themes 2 & 3.
+- **`Launcher v1.0.170`:** smart steering-wheel `MUTE` & wake autoplay, **12V Battery & CAN** telemetry (IBS/TPMS/PM2.5/Qi), fuel calendar, HU reboot dialog after language change, and synced **11-language** localization.
+
+</details>
+
+---
+
+## Features
+
+| Area | Highlights |
+|---|---|
+| **4 Desktops** | **Main** (icon grid & bottom dock), **Widgets**, **Split Windows**, and **Cards** — toggle any screen on/off and reorder them freely |
+| **9 Widgets** | `Yandex Music`, `Y.Radio`, `Y.Clips`, `Radio`, `Player`, `Visualizer`, `Clock`, `Weather`, plus up to **2 App Window** slots |
+| **Cards Desktop** | Built-in **Climate Start** (Winter/Summer, windshield, seats, timer) and full-screen **Car Log** (fuel, GPS station prices, TO-0…TO-10, Calendar, 12V/TPMS) |
+| **Split & 16:9 / 24:9** | Dual apps side by side with draggable divider (`50:50 / 75:25 / 25:75`), native `16:9 / 24:9` container, and **4-sector floating button** (`Back`, `16:9/24:9`, `DPI`, `Zoom`) |
+| **NavBox Navigation** | Hybrid `GNSS + CAN + Wi-Fi LBS` engine (tunnel & jamming resilience), anti-spoofing, and auto time calibration |
+| **Sound, EQ & Wheel** | 10-band equalizer with presets & A/B compare, DSP profiles (`OMODA Auto`, `Voice`), limiter, navigation audio ducking, and smart `MUTE` |
+| **COMODA Keyboard `v2.1`** | Automotive **11-language** IME with dark/light themes, numpad mode, and large touch targets |
+| **360° Camera (AVM)** | System-locale AVM translation, clean directional arrows, and optional AVM resource economy mode |
+| **Settings Hub & OTA** | `APKPure`, USB APK Explorer, curated **"From the Author"** apps, app freezer, **RAM Plus** (up to +4 GB), Private DNS (`DoT`), 4-step tour, and OTA updates |
+
+---
+
+## Supported Firmwares
+
+Only **OMODA C5 / Chery T19C** head units (`SEMIDRIVE X9`, Android 10, YFVE) are supported; incompatible vehicles are blocked automatically.
+
+| HU Firmware | `framework-res` & `settings` | Integrity Guard |
+|---|---|---|
+| `03.09.00` | Dedicated `03.09.00` mod & stock pair | SHA-256 + auto-rollback |
+| `03.09.02` | Dedicated `03.09.02` mod & stock pair | SHA-256 + auto-rollback |
+| `03.09.06` | Dedicated `03.09.06` mod & stock pair | SHA-256 + auto-rollback |
+| `03.09.08` | Dedicated `03.09.08` mod & stock pair | SHA-256 + auto-rollback |
+| `03.09.09` | Compatible `03.09.09 / 03.09.10` pair | SHA-256 + auto-rollback |
+| `03.09.10` | Dedicated `03.09.10` mod & stock pair | SHA-256 + auto-rollback |
+
+---
+
+## Components Deployed by Installer
+
+1. **COMODA Launcher** (`1.0.175`) — custom automotive launcher, widgets, Split, and Cards.
+2. **COMODA Keyboard** (`2.1`) — automotive IME (enabled automatically).
+3. **WallpaperFix Overlay** — system RRO desktop compatibility overlay.
+4. **Settings Mod** — firmware-matched patched OEM settings with SHA-256 verification.
+5. **AVM Localization & Arrows** — dynamic language pack + clean directional arrows for 360° camera.
+6. **Framework Mod** — deployed last, atomically with clean stock backup.
+
+---
+
+## 3-Step Install
+
+1. **Download & install** [`installer.apk` (`v1.8.6`)](https://github.com/alexandr-kuz/omoda-installer-app/releases/latest/download/installer.apk) on your Android phone.
+2. **Connect phone and head unit to the same Wi-Fi network** (phone hotspot works best; make sure ADB + Root are enabled on the HU). Open **COMODA Installer**, tap **Find Device**, and optionally run **Check HU**.
+3. **Tap Install** — the installer verifies firmware compatibility, backs up originals, and deploys all packages. When done, **manually reboot the HU by holding its power button for 10 seconds**.
+
+### Settings Backup & Stock Rollback
+- **Save Settings** exports launcher configuration to your phone (`.tar.gz`) for easy transfer or recovery.
+- **Restore Stock** cleanly restores OEM **Launcher**, **Keyboard**, **Settings**, and **Framework** (including legacy `/system` installs) and removes mod traces.
+
+---
+
+## Licensing & SHA-256
+
+- **Trial:** `3-day` full free trial after installation (Main Desktop OEM controls & 360° camera stay active after trial ends).
+- **Full License:** `1000 ₽` lifetime (bound to the head unit hardware ID), managed directly in the Installer or the launcher `ID` tab.
 - **Release binary:** `installer.apk` (`v1.8.6`, `versionCode 22`, `1,282,014` bytes)
 - **SHA-256:** `087c942e300b5c229c601efa8302abb1ea99567b5ba11f9d543cd8ec47b4dc08`
 
-> **Disclaimer:** Independent project for **OMODA C5 / Chery T19C (Android 10, YFVE)**. Not affiliated with Chery / OMODA. System modifications carry inherent risk — always keep stock backups via the Installer's backup controls.
+---
+
+## FAQ
+
+<details>
+<summary><b>Do I need a laptop or dashboard disassembly?</b></summary>
+<br />
+No. Everything — installation, updates, and stock rollback — runs wirelessly over Wi-Fi from your Android phone.
+</details>
+
+<details>
+<summary><b>What if my firmware is older than 03.09.00?</b></summary>
+<br />
+The installer automatically detects incompatible versions (e.g., <code>03.08.02</code>) and stops before making any changes. Update your factory HU firmware to <code>03.09.00–03.09.10</code> first.
+</details>
+
+<details>
+<summary><b>Will my settings survive launcher updates?</b></summary>
+<br />
+Yes. Both OTA updates and Installer updates preserve your desktops, widgets, preferences, and account session. You can also export a backup to your phone anytime.
+</details>
+
+<details>
+<summary><b>Can I fully roll back to stock?</b></summary>
+<br />
+Yes. Restore Stock puts back original launcher, keyboard, settings, and framework files from backup and removes mod traces.
+</details>
+
+---
+
+<div align="center">
+
+<br />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/comoda_lockup_dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="media/comoda_lockup_light.svg" />
+  <img src="media/comoda_lockup_light.svg" alt="COMODA" height="34" />
+</picture>
+
+<br /><br />
+
+<sub>Independent project for <b>OMODA C5 / Chery T19C (Android 10, YFVE)</b>. Not affiliated with Chery / OMODA.<br />System modifications carry inherent risk — always keep stock backups via the Installer.</sub>
+
+</div>
