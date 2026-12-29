@@ -11,7 +11,7 @@
 </p>
 
 <p>
-  <img src="https://img.shields.io/badge/Installer-v1.8.6-00E5FF?style=for-the-badge&logo=android&logoColor=070B12" alt="Installer v1.8.6" />
+  <img src="https://img.shields.io/badge/Installer-v1.8.7-00E5FF?style=for-the-badge&logo=android&logoColor=070B12" alt="Installer v1.8.7" />
   <img src="https://img.shields.io/badge/Launcher-v1.0.175-0EA5E9?style=for-the-badge" alt="Launcher v1.0.175" />
   <img src="https://img.shields.io/badge/Keyboard-v2.1-0284C7?style=for-the-badge" alt="Keyboard v2.1" />
   <img src="https://img.shields.io/badge/FW-03.09.00%E2%80%9303.09.10-1E293B?style=for-the-badge" alt="FW 03.09.00-03.09.10" />
@@ -20,7 +20,7 @@
 
 <p>
   <a href="https://github.com/alexandr-kuz/omoda-installer-app/releases/latest/download/installer.apk">
-    <img src="https://img.shields.io/badge/%E2%AC%87_DOWNLOAD_INSTALLER.APK_(v1.8.6)-00B4D8?style=for-the-badge&logo=android&logoColor=white" alt="Download installer.apk v1.8.6" height="44" />
+    <img src="https://img.shields.io/badge/%E2%AC%87_DOWNLOAD_INSTALLER.APK_(v1.8.7)-00B4D8?style=for-the-badge&logo=android&logoColor=white" alt="Download installer.apk v1.8.7" height="44" />
   </a>
 </p>
 
@@ -120,9 +120,18 @@ The factory **OMODA C5 / Chery T19C** head unit (`SEMIDRIVE X9`, Android 10, YFV
 
 ### Android Phone Installer App
 
-<div align="center">
-  <img src="media/01_installer_phone.jpg" alt="COMODA Installer Android App" width="300" />
-</div>
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <img src="media/01_installer_phone.jpg" alt="COMODA Installer Android App" width="280" /><br />
+      <sub><b>Installer Main Screen:</b> Wi-Fi discovery, diagnostics & setup</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="media/wifi_setup_en.gif" alt="Wi-Fi setup animation in COMODA Installer" width="280" /><br />
+      <sub><b>Wi-Fi Setup Animation:</b> built-in first-launch connection guide</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
@@ -139,15 +148,17 @@ The factory **OMODA C5 / Chery T19C** head unit (`SEMIDRIVE X9`, Android 10, YFV
   - Full-screen **Car Log** — 3 glass columns, live GPS station prices, preferred fuel selector (`92 / 95 / 98`), **TO-0…TO-10 service schedule** synced with Service reminders, yearly **Calendar** totals, and localized TPMS labels.
 - **Audit & Stability:** removed legacy compact Car Log widget (migrated to Cards), added R8 keep rules, SharedPreferences throttling, and faster **NavBox** recovery after GPS jamming zones.
 
-### COMODA Installer `v1.8.6` (`versionCode 22`)
-- **Unsupported Firmware Guard:** warns clearly and blocks installation on outdated firmwares outside `03.09.00–03.09.10`.
-- **Mandatory Self-Update Lock:** blocks outdated installer versions from operating until updated to the latest release.
-- **Includes `v1.8.5` Hardening:** atomic `SharedPreferences` restore without cache race, clean Cerence/overlay rollback, and resilient `AdbClient`.
+### COMODA Installer `v1.8.7` (`versionCode 23`) — latest release
+- **First-Launch Wi-Fi Setup Animation (`9:16`):** shows the reliable setup step by step — share Wi-Fi from a second phone or router, join both devices to that network, and discover `ADB :5555` (also available via **"Show Wi-Fi diagram"** in Instructions).
+- **Smarter HU Discovery (`NetworkScanner`):** filters cellular/VPN interfaces, warns when hotspot is shared from this same phone, validates IPv4 octets before connecting, and explains `ro.adb.secure=1` responses clearly.
+- **Updated Instructions & Error Reporting:** second-device Wi-Fi sharing is listed first as recommended; diagnostic reports automatically include the failure reason and detected HU firmware version.
 
 <details>
-<summary><b>Previous releases (v1.8.4 · v1.0.170–1.0.173)</b></summary>
+<summary><b>Previous releases (v1.8.4–1.8.6 · v1.0.170–1.0.173)</b></summary>
 
 <br />
+
+- **`Installer v1.8.7` (`versionCode 22`):** unsupported firmware guard (outside `03.09.00–03.09.10`), mandatory self-update lock, and `v1.8.5` hardening.
 
 - **`Launcher v1.0.172–1.0.173`:** fixed NavBox route spins under healthy GPS, smooth 3-layer fog animation, 95-city offline geocoder, uniform Montserrat typography with clean Dealer Mode rollback, and polished tour & `!` help cards.
 - **`Installer v1.8.4` (`versionCode 20`):** full `SharedPreferences` backup & restore preserving ownership and SELinux context, plus synchronized "Installing COMODA..." splash screen.
@@ -202,8 +213,8 @@ Only **OMODA C5 / Chery T19C** head units (`SEMIDRIVE X9`, Android 10, YFVE) are
 
 ## 3-Step Install
 
-1. **Download & install** [`installer.apk` (`v1.8.6`)](https://github.com/alexandr-kuz/omoda-installer-app/releases/latest/download/installer.apk) on your Android phone.
-2. **Connect phone and head unit to the same Wi-Fi network** (phone hotspot works best; make sure ADB + Root are enabled on the HU). Open **COMODA Installer**, tap **Find Device**, and optionally run **Check HU**.
+1. **Download & install** [`installer.apk` (`v1.8.7`)](https://github.com/alexandr-kuz/omoda-installer-app/releases/latest/download/installer.apk) on your Android phone.
+2. **Connect phone and head unit to the same Wi-Fi network** (recommended: share Wi-Fi from a **second phone or router** and join both devices — many Android phones isolate clients on their own hotspot; make sure ADB + Root are enabled on the HU). Open **COMODA Installer**, tap **Find Device**, and optionally run **Check HU**.
 3. **Tap Install** — the installer verifies firmware compatibility, backs up originals, and deploys all packages. When done, **manually reboot the HU by holding its power button for 10 seconds**.
 
 ### Settings Backup & Stock Rollback
@@ -216,8 +227,8 @@ Only **OMODA C5 / Chery T19C** head units (`SEMIDRIVE X9`, Android 10, YFVE) are
 
 - **Trial:** `3-day` full free trial after installation (Main Desktop OEM controls & 360° camera stay active after trial ends).
 - **Full License:** `1000 ₽` lifetime (bound to the head unit hardware ID), managed directly in the Installer or the launcher `ID` tab.
-- **Release binary:** `installer.apk` (`v1.8.6`, `versionCode 22`, `1,282,014` bytes)
-- **SHA-256:** `087c942e300b5c229c601efa8302abb1ea99567b5ba11f9d543cd8ec47b4dc08`
+- **Release binary:** `installer.apk` (`v1.8.7`, `versionCode 23`, `1,522,790` bytes)
+- **SHA-256:** `5ed54fdb9f80d2ba9c49b9ee678815f3cc00fd81e7c451e97bea4804daa9e7b0`
 
 ---
 
