@@ -12,7 +12,7 @@
 
 <p>
   <img src="https://img.shields.io/badge/Installer-v1.8.7-00E5FF?style=for-the-badge&logo=android&logoColor=070B12" alt="Installer v1.8.7" />
-  <img src="https://img.shields.io/badge/Launcher-v1.0.175-0EA5E9?style=for-the-badge" alt="Launcher v1.0.175" />
+  <img src="https://img.shields.io/badge/Launcher-v1.0.176-0EA5E9?style=for-the-badge" alt="Launcher v1.0.176" />
   <img src="https://img.shields.io/badge/Keyboard-v2.1-0284C7?style=for-the-badge" alt="Keyboard v2.1" />
   <img src="https://img.shields.io/badge/FW-03.09.00%E2%80%9303.09.10-1E293B?style=for-the-badge" alt="FW 03.09.00-03.09.10" />
   <img src="https://img.shields.io/badge/Languages-11-334155?style=for-the-badge" alt="11 Languages" />
