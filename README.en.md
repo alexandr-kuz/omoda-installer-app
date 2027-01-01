@@ -12,7 +12,7 @@
 
 <p>
   <img src="https://img.shields.io/badge/Installer-v1.8.7-00E5FF?style=for-the-badge&logo=android&logoColor=070B12" alt="Installer v1.8.7" />
-  <img src="https://img.shields.io/badge/Launcher-v1.0.176-0EA5E9?style=for-the-badge" alt="Launcher v1.0.176" />
+  <img src="https://img.shields.io/badge/Launcher-v1.0.177-0EA5E9?style=for-the-badge" alt="Launcher v1.0.177" />
   <img src="https://img.shields.io/badge/Keyboard-v2.1-0284C7?style=for-the-badge" alt="Keyboard v2.1" />
   <img src="https://img.shields.io/badge/FW-03.09.00%E2%80%9303.09.10-1E293B?style=for-the-badge" alt="FW 03.09.00-03.09.10" />
   <img src="https://img.shields.io/badge/Languages-11-334155?style=for-the-badge" alt="11 Languages" />
@@ -137,7 +137,17 @@ The factory **OMODA C5 / Chery T19C** head unit (`SEMIDRIVE X9`, Android 10, YFV
 
 ## What's New
 
-### COMODA Launcher `v1.0.175` (`versionCode 1000175`) — latest release
+### COMODA Launcher `v1.0.177` (`versionCode 1000177`) — latest release
+- **OEM-Styled Mod Settings:** live background and header divider automatically match the active car theme (`Theme 1 / 2 / 3`) from system settings.
+- **APKPure (`3:4`, `180 dpi`):** wider mobile window with a **Back** button so system package-installer prompts fit cleanly; visible in **Settings → Apps** for management/uninstall while staying hidden from Split windows, Window widget, and Dock.
+- **Fullscreen `16:9` & Windows:** transparent car-wallpaper backdrop in `16:9`, free dragging of the 4-sector control tile over the left `SystemUI` panel, and eliminated white corner flashes while loading apps in Split windows and Window widget.
+- **Climate Start:** monotonic `MM:SS` countdown timer, reliable wake trigger after head-unit `STR` sleep, paced CAN commands with read-back retries for all selected options, and protection of saved driving climate.
+
+### COMODA Launcher `v1.0.176` (`versionCode 1000176`)
+- **Auto-Grant App Store Permissions:** automatically grants `REQUEST_INSTALL_PACKAGES` and storage access for `APKPure / RuStore`; long-press on the APKPure card opens App Management.
+- **Persistent DNS / AdBlock:** survives head-unit reboots and network reconnects with auto-retries and active `DoT` checks.
+
+### COMODA Launcher `v1.0.175` (`versionCode 1000175`)
 - **New Dynamic 4-Step Onboarding Tour:** adapts to actual desktop order and enabled screens, adds the **Cards** step, animated Widget and Split docks, and a **Back** button on steps 2–4.
 - **Faster Weather Location Updates:** more frequent GPS/IP polling and a tighter `2 km` movement threshold.
 - **Clean Release Build:** all debug/demo tools moved to `src/debug` and completely excluded from release APKs; aligned `versionName` and `versionCode` (`1.0.175 / 1000175`).
@@ -202,7 +212,7 @@ Only **OMODA C5 / Chery T19C** head units (`SEMIDRIVE X9`, Android 10, YFVE) are
 
 ## Components Deployed by Installer
 
-1. **COMODA Launcher** (`1.0.175`) — custom automotive launcher, widgets, Split, and Cards.
+1. **COMODA Launcher** (`1.0.177`) — custom automotive launcher, widgets, Split, and Cards.
 2. **COMODA Keyboard** (`2.1`) — automotive IME (enabled automatically).
 3. **WallpaperFix Overlay** — system RRO desktop compatibility overlay.
 4. **Settings Mod** — firmware-matched patched OEM settings with SHA-256 verification.
